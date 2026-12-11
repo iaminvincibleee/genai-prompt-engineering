@@ -1,0 +1,9 @@
+extraction:
+  fields: [name, date, amount]
+  missing_value: null
+  output_format: json
+classification:
+  labels: [bug, feature, other]
+summary:
+  max_words: 80
+  require_source_grounding: true

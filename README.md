@@ -1,14 +1,22 @@
-# Generative AI Prompt Engineering
+# GenAI Prompt Engineering
 
-A practical collection of prompt design patterns and small experiments for building more reliable LLM workflows. Examples emphasize clear instructions, measurable outcomes, and model-independent techniques where possible.
+A small, runnable prompt-engineering lab. The examples demonstrate reusable prompt construction and validation without requiring an API key; connect the rendered prompts to your preferred model provider separately.
 
-## Project showcase
+## Run
 
-- **Structured extraction** — turn unstructured text into schema-constrained JSON and check outputs against explicit requirements.
-- **Few-shot classification** — compare zero-shot and example-guided prompts on a small, labeled evaluation set.
-- **Summarization and rewriting** — define audience, length, tone, and factuality constraints, then review failure cases.
-- **Prompt iteration** — record hypotheses, versions, test cases, and results so improvements are evidence-based.
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+pip install -r requirements.txt
+python -m src.demo
+pytest
+```
 
-## Good practices
+## Included patterns
 
-Use synthetic or public examples, keep secrets and personal data out of prompts and logs, and test edge cases. Prompt examples are starting points, not guarantees; validate outputs before using them in applications.
+- Structured extraction with an explicit JSON schema and refusal instruction.
+- Few-shot classification with clearly labeled examples.
+- Constrained summarization with audience, length, and grounding requirements.
+- Lightweight validation that catches missing required prompt fields.
+
+No model call is made by default, so the demo is deterministic and safe to run offline. Treat prompt templates as inputs to a tested application, not as a substitute for output validation. Never put API keys or personal data in prompts or logs.
